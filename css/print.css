@@ -1,0 +1,41 @@
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: none;
+    display: block;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .area-preview {
+    padding: 0;
+    margin: 0;
+    display: block;
+  }
+
+  .pagina-a4 {
+    box-shadow: none;
+    margin: 0;
+    width: 210mm;
+    height: 297mm;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .pagina-a4:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .capa {
+    background-color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

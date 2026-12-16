@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Contrato - Tatiane Garcia Cerimonial</title>
+  <!-- Fontes fiéis ao documento original -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+
+  <!-- PAINEL LATERAL DE PREENCHIMENTO -->
+  <aside class="painel-controle no-print">
+    <div class="painel-header">
+      <h2>Gerador de Contrato</h2>
+      <p>Preencha os campos abaixo. Os valores por extenso e o layout são gerados automaticamente.</p>
+    </div>
+
+    <form id="form-contrato">
+      <fieldset>
+        <legend>1. Capa</legend>
+        <label>Nomes do Casal (Capa)
+          <input type="text" id="in-casal" value="Maria Eduarda & Lucas" required>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Dados do Contratante</legend>
+        <label>Nome Completo
+          <input type="text" id="in-nome" value="LUCAS VINÍCIUS ABOLIS" required>
+        </label>
+        <div class="linha-dupla">
+          <label>RG
+            <input type="text" id="in-rg" value="48.809.743-5" maxlength="14">
+          </label>
+          <label>CPF
+            <input type="text" id="in-cpf" value="413.430.198-00" maxlength="14">
+          </label>
+        </div>
+        <label>Logradouro (Rua/Av.)
+          <input type="text" id="in-endereco" value="AV.: MARIA FERNANDES CAVALLARI">
+        </label>
+        <div class="linha-dupla">
+          <label>Número / Compl.
+            <input type="text" id="in-numero" value="3051, 734">
+          </label>
+          <label>CEP
+            <input type="text" id="in-cep" value="17.526-160" maxlength="10">
+          </label>
+        </div>
+        <div class="linha-dupla">
+          <label>Bairro
+            <input type="text" id="in-bairro" value="ALTOS DA COLINA">
+          </label>
+          <label>Estado
+            <input type="text" id="in-estado" value="SÃO PAULO">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Dados do Evento</legend>
+        <label>Tipo de Assessoria
+          <input type="text" id="in-tipo-assessoria" value="Assessoria Completa de Evento e Cerimonial">
+        </label>
+        <div class="linha-dupla">
+          <label>Nº Convidados
+            <input type="number" id="in-convidados" value="120" min="1">
+          </label>
+          <label>Horário
+            <input type="text" id="in-hora-evento" value="16h">
+          </label>
+        </div>
+        <div class="linha-dupla">
+          <label>Data do Evento
+            <input type="text" id="in-data-evento" value="17/07/2027" maxlength="10">
+          </label>
+          <label>Município / UF
+            <input type="text" id="in-cidade-evento" value="Echaporã - SP">
+          </label>
+        </div>
+        <label>Local da Cerimônia
+          <input type="text" id="in-local-cerimonia" value="Paróquia Nossa Senhora Aparecida">
+        </label>
+        <label>Local da Recepção
+          <input type="text" id="in-local-recepcao" value="Clube Recreativo de Echaporã">
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Valores e Pagamento</legend>
+        <label>Valor Total do Contrato (R$)
+          <input type="text" id="in-valor-total" value="3.200,00">
+        </label>
+
+        <div class="linha-dupla">
+          <label>1ª Parcela / Sinal (R$)
+            <input type="text" id="in-sinal" value="300,00">
+          </label>
+          <label>2ª Parcela Entrada (R$)
+            <input type="text" id="in-entrada2" value="300,00">
+          </label>
+        </div>
+        <label>Data da 2ª Parcela
+          <input type="text" id="in-data-entrada2" value="05/01">
+        </label>
+        <button type="button" id="btn-recalcular-parcelas" class="btn-secundario">
+          Atualizar Texto das Parcelas
+        </button>
+
+        <label style="margin-top: 8px;">Texto das Parcelas (Cláusula 6ª)
+          <textarea id="in-parcelas" rows="4">R$ 300,00 (trezentos reais), na assinatura do contrato;
+R$ 300,00 (trezentos reais), até 05/01, completando o valor de entrada de R$ 600,00 (seiscentos reais);
+R$ 2.600,00 (dois mil e seiscentos reais) restantes, a serem pagos até 15 (quinze) dias antes da realização do evento.</textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Data de Assinatura</legend>
+        <label>Local e Data por Extenso
+          <input type="text" id="in-data-assinatura" value="Marília, dia 01 de Novembro de 2026">
+        </label>
+      </fieldset>
+
+      <button type="button" id="btn-gerar-pdf" class="btn-primario">
+        Gerar / Salvar PDF
+      </button>
+    </form>
+  </aside>
+
+  <!-- ÁREA DE VISUALIZAÇÃO E IMPRESSÃO DO CONTRATO -->
+  <main class="area-preview">
+    <div id="documento-contrato">
+
+      <!-- PÁGINA 1: CAPA -->
+      <section class="pagina-a4 capa">
+        <img src="assets/capa-bg.png" alt="" class="capa-fundo" onerror="this.style.display='none'">
+        <div class="capa-conteudo">
+          <h1 class="capa-titulo">CONTRATO</h1>
+          <div class="capa-marca">
+            <span class="letra-t">T</span>
+            <div class="marca-texto">
+              <span class="marca-sub-topo">Cerimonialista</span>
+              <strong>Tatiane Garcia</strong>
+              <span class="marca-sub-base">Assessoria e Cerimonial</span>
+            </div>
+          </div>
+          <p class="capa-casal"><span id="out-casal">Maria Eduarda & Lucas</span>,</p>
+        </div>
+      </section>
+
+      <!-- PÁGINA 2 -->
+      <section class="pagina-a4 pagina-interna">
+        <header class="cabecalho-contrato">
+          <div class="logo-wrapper">
+            <img src="assets/logo-header.png" alt="Tatiane Garcia" class="logo-cabecalho" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <!-- Fallback caso a imagem ainda não tenha sido salva na pasta assets -->
+            <div class="logo-fallback" style="display: none;">
+              <span class="t-gold">T</span>
+              <div>
+                <strong>Tatiane Garcia</strong>
+                <small>Cerimonialista | Assessoria e Cerimonial</small>
+              </div>
+            </div>
+          </div>
+          <div class="info-cabecalho">
+            <strong>CONTRATO DE PRESTAÇÃO DE SERVIÇOS</strong>
+            <span>AV. Sismundio, 570 - Marília</span>
+            <span>Tel.: (14) 998766127</span>
+            <span>tatianegbarros@icloud.com</span>
+          </div>
+        </header>
+
+        <div class="corpo-texto">
+          <h3>1. AS PARTES</h3>
+          <p>
+            PELO PRESENTE CONTRATO, DE UM LADO DENOMINADO (A) O CONTRATANTE, SENHOR(A) 
+            <strong id="out-nome">LUCAS VINÍCIUS ABOLIS</strong> 
+            PORTADOR DO RG.: <strong id="out-rg">48.809.743-5</strong> DO CPF.: 
+            <strong id="out-cpf">413.430.198-00</strong>, DOMICILIADO NA 
+            <strong id="out-endereco">AV.: MARIA FERNANDES CAVALLARI</strong>. Nº. 
+            <strong id="out-numero">3051, 734</strong>, 
+            <strong id="out-bairro">ALTOS DA COLINA</strong> CEP: 
+            <strong id="out-cep">17.526-160</strong> NO ESTADO DE 
+            <strong id="out-estado">SÃO PAULO</strong>, O OUTRO LADO, DENOMINADA CONTRATADA, A SENHORA TATIANE GARCIA BARROS, PORTADORA DO CNPJ MEI 61012608/0001-20, DOMICILIADA À AV. SIGISMUNDO, Nº 570 DO BAIRRO ALTOS DO PALMITAL DA CIDADE DE MARÍLIA DO ESTADO DE SÃO PAULO, TÊM COMO A CONTRATAÇÃO DE PRESTAÇÃO DE SERVIÇO, PELA CONTRATADA E CONTRATANTE, DE SERVIÇO DE ORGANIZAÇÃO E COORDENAÇÃO DO EVENTO DESCRITO ABAIXO:
+          </p>
+
+          <h3>2. OBJETO DO CONTRATO</h3>
+          <p>
+            É objeto do presente contrato a prestação do serviço de 
+            <strong id="out-tipo-assessoria">Assessoria Completa de Evento e Cerimonial</strong>, para o casamento do CONTRATANTE, com aproximadamente 
+            <strong id="out-convidados">120</strong> (<span id="out-convidados-ext">cento e vinte</span>) convidados, que se realizará no dia 
+            <strong id="out-data-evento">17/07/2027</strong>, às 
+            <strong id="out-hora-evento">16h</strong>, na 
+            <strong id="out-local-cerimonia">Paróquia Nossa Senhora Aparecida</strong>, com recepção no 
+            <strong id="out-local-recepcao">Clube Recreativo de Echaporã</strong>, ambos localizados no município de 
+            <strong id="out-cidade-evento">Echaporã - SP</strong>.
+          </p>
+          <p>
+            A CONTRATADA realizará a coordenação do evento no dia da celebração, permanecendo no local até o encerramento dos serviços dos fornecedores contratados.
+          </p>
+
+          <h3>Cláusulas</h3>
+          <h4>3. Das Responsabilidades e Alimentação da Equipe</h4>
+          <p><strong>CLÁUSULA 1ª.</strong> O (A) CONTRATANTE deverá fornecer ao CONTRATADA todas as informações necessárias à realização do serviço, devendo especificar os detalhes necessários à perfeita consecução do mesmo, e a forma de como ele deve ser entregue.</p>
+          <p><strong>CLÁUSULA 2ª.</strong> O (A) CONTRATANTE deverá efetuar o pagamento na forma e condições estabelecidas na cláusula 6ª.</p>
+          <p><strong>CLÁUSULA 3ª.</strong> O consumo de bebidas alcoólicas por menores durante o evento é de responsabilidade exclusiva da CONTRATANTE, que também se compromete a fornecer refeição aos profissionais em serviço, em cardápio simplificado, local e horário definidos pela organização, podendo ser do mesmo buffet dos convidados, com custo previamente informado e acrescido ao valor total do contrato.</p>
+
+          <h4>4. Obrigações da CONTRATADA</h4>
+          <p><strong>CLÁUSULA 4ª.</strong> A CONTRATADA prestará ao(à) CONTRATANTE os serviços de Assessoria Completa do Casamento e Cerimonial, incluindo:</p>
+          <ul>
+            <li>Orientação e acompanhamento do evento;</li>
+            <li>Reunião prévia com fornecedores;</li>
+            <li>Planejamento e supervisão da cerimônia (cortejo, ensaios, protocolos etc.);</li>
+            <li>Recepção e direcionamento de convidados;</li>
+            <li>Acompanhamento da montagem e decoração;</li>
+            <li>Distribuição de bem-casados e lembrancinhas;</li>
+            <li>Supervisão de higiene, limpeza e organização;</li>
+            <li>Fiscalização da qualidade dos serviços prestados;</li>
+            <li>Controle e contabilização do buffet;</li>
+            <li>Elaboração de relatório pós-evento.</li>
+          </ul>
+          <p><strong>Parágrafo único:</strong> Fica expressamente estabelecido que a CONTRATADA não será responsável pela colocação, montagem ou organização de cadeiras, sendo tais atividades de responsabilidade exclusiva da equipe de montagem ou do fornecedor contratado para essa finalidade. Da mesma forma, a CONTRATADA não se responsabiliza pela guarda, perda, extravio, furto ou danos de objetos pessoais pertencentes aos CONTRATANTES, convidados ou terceiros presentes no evento.</p>
+        </div>
+
+        <footer class="rodape-pagina">1</footer>
+      </section>
+
+      <!-- PÁGINA 3 -->
+      <section class="pagina-a4 pagina-interna">
+        <header class="cabecalho-contrato">
+          <div class="logo-wrapper">
+            <img src="assets/logo-header.png" alt="Tatiane Garcia" class="logo-cabecalho" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="logo-fallback" style="display: none;">
+              <span class="t-gold">T</span>
+              <div>
+                <strong>Tatiane Garcia</strong>
+                <small>Cerimonialista | Assessoria e Cerimonial</small>
+              </div>
+            </div>
+          </div>
+          <div class="info-cabecalho">
+            <strong>CONTRATO DE PRESTAÇÃO DE SERVIÇOS</strong>
+            <span>AV. Sismundio, 570 - Marília</span>
+            <span>Tel.: (14) 998766127</span>
+            <span>tatianegbarros@icloud.com</span>
+          </div>
+        </header>
+
+        <div class="corpo-texto">
+          <p><strong>CLÁUSULA 5ª.</strong> É dever da CONTRATADA oferecer ao CONTRATANTE a cópia do presente instrumento, contendo todas as especificidades da prestação de serviço contratada.</p>
+
+          <h4>5. DO PREÇO E DAS CONDIÇÕES DE PAGAMENTO</h4>
+          <p>
+            <strong>CLÁUSULA 6ª.</strong> O presente serviço será remunerado pelo valor total de 
+            <strong>R$ <span id="out-valor-total">3.200,00</span></strong> (<span id="out-valor-ext">três mil e duzentos reais</span>), pago em dinheiro ou via Pix, da seguinte forma:
+          </p>
+          <ul id="out-parcelas">
+            <li>R$ 300,00 (trezentos reais), na assinatura do contrato;</li>
+            <li>R$ 300,00 (trezentos reais), até 05/01, completando o valor de entrada de R$ 600,00 (seiscentos reais);</li>
+            <li>R$ 2.600,00 (dois mil e seiscentos reais) restantes, a serem pagos até 15 (quinze) dias antes da realização do evento.</li>
+          </ul>
+
+          <h4>6. DO INADIMPLEMENTO, DO DESCUMPRIMENTO E DA MULTA</h4>
+          <p><strong>CLÁUSULA 7ª - Do Cancelamento, Descumprimento e Multas</strong></p>
+          <p>O descumprimento de quaisquer cláusulas deste contrato ou o cancelamento do evento por qualquer das partes implicará multa de 20% (vinte por cento) sobre o valor total do contrato.</p>
+          <p>Caso o cancelamento ocorra com 06 (seis) meses ou menos de antecedência da data do evento, a multa será de 50% (cinquenta por cento) do valor total do contrato.</p>
+          <p>Em caso de cancelamento, os valores pagos antecipadamente, a título de sinal, entrada ou parcelas, não serão restituídos, considerando que a CONTRATADA já terá suportado prejuízos decorrentes, entre outros, de:</p>
+          <ul>
+            <li>Reserva exclusiva da data, com bloqueio da agenda para o evento contratado;</li>
+            <li>Perda da oportunidade de contratação de outros eventos para a mesma data;</li>
+            <li>Tempo dedicado a reuniões, atendimentos, visitas técnicas e planejamento;</li>
+            <li>Serviços de consultoria, orientação e alinhamento com fornecedores;</li>
+            <li>Despesas administrativas e demais atividades já executadas para a organização do evento.</li>
+          </ul>
+
+          <p><strong>CLÁUSULA 8ª - Do Adiamento do Evento.</strong></p>
+          <p>O(A) CONTRATANTE solicita o adiamento do evento para o ano de _______ mês de _______ de _______ comprometendo-se a definir a nova data até o _______ respeitado o prazo máximo de 06 (seis) meses de antecedência em relação à data originalmente prevista, devendo adequar a data escolhida à disponibilidade da agenda da CONTRATADA, não havendo reserva ou exclusividade até a confirmação. A CONTRATANTE declara estar ciente de que poderá não haver datas disponíveis, especialmente para o ano de _______ aplicando-se, na impossibilidade de definição, as cláusulas de cancelamento e multa previstas no contrato original.</p>
+          <p><strong>Parágrafo único.</strong> Em caso de cobrança judicial, devem ser acrescidas custas processuais de 20% de honorários advocatícios.</p>
+
+          <h4>7. Autorização de Uso de Imagem</h4>
+          <p><strong>CLÁUSULA 9ª.</strong> O(a) contratante autoriza o uso de fotos e vídeos do evento, onde apareçam ele(a) e seus convidados, para divulgação do trabalho da cerimonialista Tatiane Garcia, em redes sociais, site, portfólio e materiais de divulgação. Essa autorização é gratuita, por tempo indeterminado, e será usada sempre com cuidado, respeito e bom senso valorizando o momento especial que foi vivido.</p>
+          <p>Caso não concorde com o uso das imagens, é só informar por escrito antes do evento.</p>
+        </div>
+
+        <footer class="rodape-pagina">2</footer>
+      </section>
+
+      <!-- PÁGINA 4 -->
+      <section class="pagina-a4 pagina-interna">
+        <header class="cabecalho-contrato">
+          <div class="logo-wrapper">
+            <img src="assets/logo-header.png" alt="Tatiane Garcia" class="logo-cabecalho" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="logo-fallback" style="display: none;">
+              <span class="t-gold">T</span>
+              <div>
+                <strong>Tatiane Garcia</strong>
+                <small>Cerimonialista | Assessoria e Cerimonial</small>
+              </div>
+            </div>
+          </div>
+          <div class="info-cabecalho">
+            <strong>CONTRATO DE PRESTAÇÃO DE SERVIÇOS</strong>
+            <span>AV. Sismundio, 570 - Marília</span>
+            <span>Tel.: (14) 998766127</span>
+            <span>tatianegbarros@icloud.com</span>
+          </div>
+        </header>
+
+        <div class="corpo-texto">
+          <p><strong>ESTE CONTRATO DA DIREITO A CONTRATADA A REALIZAR 2 (DUAS) REUNIÕES PARA TRATAR DE TODOS OS DETALHES DO EVENTO</strong></p>
+          <p>Fica de comum acordo entre as partes contratadas que :</p>
+          <p>A CONTRATADA realizará suas funções com total profissionalismo e zelo, sempre respeitando o direito do (a) CONTRATANTE, sem incomodar a família da CONTRATANTE durante a realização do evento, realizando todas as funções exatamente como combinadas, salvo alguma eventual mudança a ser realizada para que o evento transcorra da melhor maneira possível.</p>
+
+          <p class="data-assinatura" id="out-data-assinatura">Marília, dia 01 de Novembro de 2026</p>
+
+          <div class="bloco-assinaturas">
+            <div class="linha-assinatura">
+              <div class="traco"></div>
+              <p>Nome completo e Assinatura do cliente-<strong id="out-nome-assinatura">Lucas Vinícius Abolis</strong></p>
+            </div>
+            <div class="linha-assinatura">
+              <div class="traco"></div>
+              <p>Assinatura da Cerimonialista <strong>Tatiane Garcia De Barros</strong></p>
+            </div>
+          </div>
+
+          <div class="anotacoes-complementares">
+            <h4>ANOTAÇÕES COMPLEMENTARES</h4>
+            <div class="linhas-anotacao"></div>
+            <div class="linhas-anotacao"></div>
+            <div class="linhas-anotacao"></div>
+            <div class="linhas-anotacao"></div>
+          </div>
+        </div>
+
+        <footer class="rodape-pagina">3</footer>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/extenso.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
